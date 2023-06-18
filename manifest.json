@@ -1,0 +1,28 @@
+{
+
+    "manifest_version": 3,
+    "name": "Coga accessibility extention",
+    "version": "1.0",
+  
+    "description": "Providing better web browsking experience for people with neurodevelopmental disorders",
+    "icons": {
+      "48": "assets/incon-48.png"
+    },
+  
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"]
+      }
+    ],
+    "permissions": [
+      "activeTab",
+      "contextMenus",
+      "storage",
+      "tabs"
+    ],
+    "action": {
+      "default_popup": "popup/popup.html",
+      "defaul_title": "Coga accessibility extention"
+    }
+  }

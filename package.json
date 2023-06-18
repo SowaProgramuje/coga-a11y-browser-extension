@@ -1,0 +1,19 @@
+{
+  "name": "coga-extension",
+  "version": "1.0.0",
+  "description": "Extension supporting people with neurodevelopmental disorders in web browsing",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "extension",
+    "coga",
+    "accessibilty",
+    "a11y",
+    "cognitive",
+    "a11y"
+  ],
+  "author": "Olga Stefaniuk",
+  "license": "ISC"
+}

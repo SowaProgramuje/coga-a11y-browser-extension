@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Coga extension</title>
+	<meta charset="utf-8"/>
+	<link rel="stylesheet" href="popup.css">
+	<script src="popup.js"></script>
+</head>
+
+<body class="coga-extension">
+	<header>
+		<h1>Coga extension</h1>
+		<p>Some explanation</p>
+	</header>
+	<form>
+		<div>
+			<input type="checkbox" id="enlarge-headers" name="enlarge-headers">
+			<label for="enlarge-headers">Enlarge header</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="underline-links" name="underline-links">
+			<label for="underline-links">Underline links</label>
+		</div>
+
+		<div>
+			<label for="letter-spacing">Adjust letter spacing</label>
+			<input type="range" id="letter-spacing" name="letter-spacing" min="1" max="4">
+		</div>
+
+		<div>			
+			<label for="text-size">Adjust text size</label>
+			<input type="range" id="text-size" name="text-size" min="100%" max="400%">
+		</div>
+
+		<div>
+			<input type="checkbox" id="dyslexia-support-font" name="dyslexia-support-font">
+			<label for="dyslexia-support-font">Dyslexia support font</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="easy-reading" name="easy-reading">
+			<label for="easy-reading">Easy reading</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="disable-animations" name="disable-animations">
+			<label for="disable-animations">Disable animations</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="big-cursor" name="big-cursor">
+			<label for="big-cursor">Big cursor</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="enlarge-numbers" name="enlarge-numbers">
+			<label for="enlarge-numbers">Enlarge numbers</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="word-definition" name="word-definition">
+			<label for="word-definition">Word definition</label>
+		</div>
+
+		<div>
+			<input type="checkbox" id="apply-all" name="apply-all">
+			<label for="apply-all">Apply all</label>
+		</div>
+
+		<div>
+			<input type="reset" value="Reset">
+		</div>
+	</form>
+	<p>
+		More info:
+	</p>
+</body>
