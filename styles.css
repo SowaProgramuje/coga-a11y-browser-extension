@@ -1,0 +1,37 @@
+@font-face {
+    font-family: 'OpenDyslexic3';
+    src: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Bold.eot');
+    src: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Bold.eot?#iefix') format('embedded-opentype'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Bold.woff2') format('woff2'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Bold.woff') format('woff'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Bold.svg') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenDyslexic3';
+    src: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Regular.eot');
+    src: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Regular.eot?#iefix') format('embedded-opentype'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Regular.woff2') format('woff2'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Regular.woff') format('woff'),
+        url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/fonts/OpenDyslexicThree-Regular.svg') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+.coga_enlargeH1 {
+    font-size: 7vw !important;
+}
+
+.coga_underline {
+    text-decoration: underline !important;
+}
+
+/* TODO Exept the code element */
+.coga_open-dyslexic * {
+    font-family: 'OpenDyslexic3' !important;
+}

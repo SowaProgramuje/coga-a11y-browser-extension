@@ -1,29 +1,71 @@
 function setup() {
     addEventListener("DOMContentLoaded", (event) => {
-        const settings = {
-            enlargeHeaders: false,
+        console.log('COGA extension; popup script active');
+
+        const enlargeHeadlinesCheckbox = document.getElementById('enlarge-headlines');
+        const underlineLinksCheckbox = document.getElementById('underline-links');
+        const dylexiaFontFamilyCheckbox = document.getElementById('dyslexia-support-font');
+        let settings = {};
+
+        chrome.tabs.query({active: true, currentWindow: true}, callback);
+
+        // Get data from active tab locale storage
+        function callback(tabs) {
+            currentTab = tabs[0]
+            chrome.scripting.executeScript({
+            target: { tabId: tabs[0].id},
+                func: getLocalStorage,
+            },
+            (injectionResults) => {
+                // coga cookie name is also hardcoded in content.js
+                console.log(JSON.parse(JSON.parse(injectionResults[0].result).CogaExtenstionSettings));
+                settings = JSON.parse(JSON.parse(injectionResults[0].result).CogaExtenstionSettings);
+                
+                // Apply the settings to the popup elements
+                enlargeHeadlinesCheckbox.checked = settings.enlargeHeadlines;
+                underlineLinksCheckbox.checked = settings.underlineLinks;
+                dylexiaFontFamilyCheckbox.checked = settings.dylexiaFontFamily;
+            });
         }
-        const enlargeHeaders = document.getElementById('enlarge-headers');
 
-        function changeHandler(e) {
-            // fix this to be dynamic
-            const params = {
-                active: true,
-                currentWindow: true
-            }
-
-            chrome.tabs.query(params, gotTab);
-
-            function gotTab(tabs) {
-                console.log(tabs)
-                settings.enlargeHeaders = e.srcElement.checked;
-                console.log(settings)
-                chrome.tabs.sendMessage(tabs[0].id, settings)
-            }
-
+        function getLocalStorage(){
+            return  JSON.stringify(localStorage);
         }
 
-        enlargeHeaders.addEventListener('change', changeHandler);
+        //TODO DRY refactor passDataToBrowserActiveTab to once source function
+
+        function enlargeHeadlinesHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.enlargeHeadlines = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+            }
+        }
+
+        function underlineLinksHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.underlineLinks = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+            }
+        }
+
+        function dylexiaFontFamilyHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.dylexiaFontFamily = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+            }
+        }
+
+        enlargeHeadlinesCheckbox.addEventListener('change', enlargeHeadlinesHandler);
+
+        underlineLinksCheckbox.addEventListener('change', underlineLinksHandler);
+
+        dylexiaFontFamilyCheckbox.addEventListener('change', dylexiaFontFamilyHandler);
     });
 }
 

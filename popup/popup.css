@@ -1,4 +1,11 @@
 .coga-extension {
     padding: 10px;
-    min-width: 300px;
+    min-width: 350px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 17px;
+}
+
+.coga-extension label {
+    margin-block-end: 10px;
+    display: inline-block;
 }
