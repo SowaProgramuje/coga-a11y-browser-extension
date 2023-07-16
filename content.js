@@ -1,5 +1,7 @@
 // COGA Extension - Cognitive Accessibility Browser Extension
 
+// FOCUS on input fields
+
 console.log('COGA extension; content script active');
 
 const cogaCookieName = 'CogaExtenstionSettings';
