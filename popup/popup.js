@@ -5,6 +5,8 @@ function setup() {
         const enlargeHeadlinesCheckbox = document.getElementById('enlarge-headlines');
         const underlineLinksCheckbox = document.getElementById('underline-links');
         const dylexiaFontFamilyCheckbox = document.getElementById('dyslexia-support-font');
+        const enlargeNumbersCheckbox = document.getElementById('enlarge-numbers');
+        const bigCursorCheckbox = document.getElementById('big-cursor');
         let settings = {};
 
         chrome.tabs.query({active: true, currentWindow: true}, callback);
@@ -25,14 +27,14 @@ function setup() {
                 enlargeHeadlinesCheckbox.checked = settings.enlargeHeadlines;
                 underlineLinksCheckbox.checked = settings.underlineLinks;
                 dylexiaFontFamilyCheckbox.checked = settings.dylexiaFontFamily;
+                enlargeNumbersCheckbox.checked = settings.enlargeNubers;
+                bigCursorCheckbox.checked = settings.bigCursor;
             });
         }
 
         function getLocalStorage(){
             return  JSON.stringify(localStorage);
         }
-
-        //TODO DRY refactor passDataToBrowserActiveTab to once source function
 
         function enlargeHeadlinesHandler(e) {
             chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
@@ -61,11 +63,33 @@ function setup() {
             }
         }
 
+        function enlargeNumbersHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.enlargeNumbers = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+            }
+        }
+
+        function bigCursorHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.bigCursor = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+            }
+        }
+
         enlargeHeadlinesCheckbox.addEventListener('change', enlargeHeadlinesHandler);
 
         underlineLinksCheckbox.addEventListener('change', underlineLinksHandler);
 
         dylexiaFontFamilyCheckbox.addEventListener('change', dylexiaFontFamilyHandler);
+
+        enlargeNumbersCheckbox.addEventListener('change', enlargeNumbersHandler);
+
+        bigCursorCheckbox.addEventListener('change', bigCursorHandler);
     });
 }
 

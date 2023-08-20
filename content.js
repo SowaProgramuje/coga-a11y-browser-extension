@@ -1,7 +1,5 @@
 // COGA Extension - Cognitive Accessibility Browser Extension
 
-// FOCUS on input fields
-
 console.log('COGA extension; content script active');
 
 const cogaCookieName = 'CogaExtenstionSettings';
@@ -13,7 +11,6 @@ const defaultSettings = {
     textSize: false,
     dylexiaFontFamily: false,
     easyReading: false,
-    disableAnimations: false,
     bigCursor: false,
     enlargeNumbers: false,
     miniumFontSize: false,
@@ -24,14 +21,12 @@ const defaultSettings = {
 class CogaExtenstion {
     constructor(settings) {
         this.extensionSettings = {
-            enlargeNumbers: settings.enlargeHeadlines,
             enlargeHeadlines: settings.enlargeHeadlines,
             underlineLinks: settings.underlineLinks,
             letterSpacing: settings.letterSpacing,
             textSize: settings.textSize,
             dylexiaFontFamily: settings.dylexiaFontFamily,
             easyReading: settings.easyReading,
-            disableAnimations: settings.disableAnimations,
             bigCursor: settings.bigCursor,
             enlargeNumbers: settings.enlargeNumbers,
             applyAll: settings.applyAll,
@@ -55,7 +50,6 @@ class CogaExtenstion {
     }
 
     headlinesSizeHandler(value) {
-        // TODO also for h2, h3, h4, h5, h6
         this.extensionSettings.enlargeHeadlines = value;
         this.setCogaSettingsInLocalStorage(this.extensionSettings);
         const headlines = this.getElementsByTag('h1');
@@ -101,53 +95,71 @@ class CogaExtenstion {
         }
     }
 
-    letterSpacingHandler() {
-        console.log('adjust spacing');
+    // letterSpacingHandler() {
+    //     console.log('adjust spacing');
+    // }
+
+    // textSizeHandler() {
+    //     console.log('adjust text');
+    // }
+
+    // easyReadingHandler() {
+    //     console.log('easyReading');
+    // }
+
+    cursorSizeHandler(value) {
+        this.extensionSettings.bigCursor = value;
+        this.setCogaSettingsInLocalStorage(this.extensionSettings);
+        if (value) {
+            document.body.classList.add('coga_big-cursor');
+        } else {
+            document.body.classList.remove('coga_big-cursor');
+        }
     }
 
-    textSizeHandler() {
-        console.log('adjust text');
+    numbersSizeHandler(value) {
+        this.extensionSettings.enlargeNumbers = value;
+        this.setCogaSettingsInLocalStorage(this.extensionSettings);
+        if (value) {
+            const spans = this.getElementsByTag('span');
+            const labels = this.getElementsByTag('label');
+            const divs = this.getElementsByTag('div');
+            const paragrafs = this.getElementsByTag('p');
+            const h1 = this.getElementsByTag('h1');
+            const elements = [...divs, ...labels, ...spans, ...paragrafs, ...h1];
+            elements.forEach(el => {
+                if (el.childElementCount === 0) {
+                    let textWitnBoldNumbers = el.innerText.replace(/\d+/g, this.addBoldElement);
+                    el.innerHTML = textWitnBoldNumbers;
+                }
+            })
+        } else {
+            console.log('numbersideHandler')
+        }
     }
 
-    easyReadingHandler() {
-        console.log('easyReading');
+    addBoldElement(match) {
+        return `<b style="color: blue">${match}</b>`;
     }
 
-    animationsHandler() {
-        console.log('animations')
-    }
-
-    cursorSizeHandler() {
-        console.log('cursor')
-    }
-
-    numbersSizeHandler() {
-        console.log('enlargeNum')
-    }
-
-    minimumFontSizeHandler() {
-        console.log('min font')
-    }
-
-    applyAllHandler() {
-        console.log('apply all')
-        this.applyAll()
-        // todo 
-    }
+    // applyAllHandler() {
+    //     console.log('apply all')
+    //     this.applyAll()
+    // }
 
     executeAll() {
         this.headlinesSizeHandler(this.extensionSettings.enlargeHeadlines);
         this.underlineLinksHandler(this.extensionSettings.underlineLinks);
         this.dylexiaFontFamilyHandler(this.extensionSettings.dylexiaFontFamily);
-        // TODO other methods
+        this.numbersSizeHandler(this.extensionSettings.enlargeNumbers);
+        this.cursorSizeHandler(this.extensionSettings.bigCursor);
     }
 
-    resetAllHandler() {
-        console.log('reset')
-    }
+    // resetAllHandler() {
+    //     console.log('reset');
+    // }
 
     getElementsByTag(tag) {
-        // TODO Accept more than one tag
         let elements = [].slice.call(document.body.getElementsByTagName(tag));
         return elements;
     }
@@ -167,8 +179,10 @@ const cogaExtenstion = new CogaExtenstion(defaultSettings);
 
 chrome.runtime.onMessage.addListener(settingsChanged);
 
-function settingsChanged(popupSettings, sender, sendResponse) {
+function settingsChanged(popupSettings) {
     cogaExtenstion.headlinesSizeHandler(popupSettings.enlargeHeadlines);
     cogaExtenstion.underlineLinksHandler(popupSettings.underlineLinks);
     cogaExtenstion.dylexiaFontFamilyHandler(popupSettings.dylexiaFontFamily);
+    cogaExtenstion.numbersSizeHandler(popupSettings.enlargeNumbers);
+    cogaExtenstion.cursorSizeHandler(popupSettings.bigCursor);
 }

@@ -27,14 +27,7 @@
   },
   "web_accessible_resources": [{
     "resources": [
-      "assets/fonts/OpenDyslexicThree-Bold.svg",
-      "assets/fonts/OpenDyslexicThree-Bold.eot",
-      "assets/fonts/OpenDyslexicThree-Bold.woff",
-      "assets/fonts/OpenDyslexicThree-Bold.woff2",
-      "assets/fonts/OpenDyslexicThree-Regular.svg",
-      "assets/fonts/OpenDyslexicThree-Regular.eot",
-      "assets/fonts/OpenDyslexicThree-Regular.woff",
-      "assets/fonts/OpenDyslexicThree-Regular.woff2"
+      "assets/images/cursor.png"
     ],
     "matches": ["<all_urls>"]
   }]
