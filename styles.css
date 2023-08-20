@@ -1,5 +1,5 @@
 .coga_enlargeH1 {
-    font-size: 7vw !important;
+    font-size: 4vw !important;
 }
 
 .coga_underline {
@@ -11,9 +11,11 @@
 }
 
 .coga_custom-cursor {
+    /* source: https://icons8.com/icons/set/icons8 */
     cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-auto.png'), default;
 }
 
 .coga-custom-grab-cursor {
+    /* source: https://icons8.com/icons/set/icons8 */
     cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-pointer.png'), pointer !important;
 }

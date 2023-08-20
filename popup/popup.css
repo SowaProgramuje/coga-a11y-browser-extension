@@ -1,8 +1,8 @@
 .coga-extension {
-    padding: 10px;
-    min-width: 450px;
+    padding: 15px;
+    min-width: 600px;
     font-family: Arial;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .coga-extension label {
@@ -11,6 +11,11 @@
 }
 
 input[type="reset"] {
-    font-size: 20px;
+    font-size: 18px;
     margin-block-start: 10px;
+    cursor: pointer;
+}
+
+h1 {
+    font-size: 25px;
 }

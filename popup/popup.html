@@ -2,7 +2,7 @@
 <html>
 
 <head>
-	<title>Coga extension</title>
+	<title>Cognitive accessibility extension</title>
 	<meta charset="utf-8"/>
 	<link rel="stylesheet" href="popup.css">
 	<script src="popup.js"></script>
@@ -10,62 +10,43 @@
 
 <body class="coga-extension">
 	<header>
-		<h1>Coga extension</h1>
-		<p>Providing easier web browsing experience for people with neurodevelopmental disorders</p>
+		<h1>Cognitive accessibility extension</h1>
+		<p>Providing easier web browsing experience for people with neurodevelopmental disorders.</p>
+		<p>Adjust settings:</p>
 	</header>
 	<form>
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="enlarge-headlines" name="enlarge-headlines">
-			<label for="enlarge-headlines">Enlarge headlines</label>
+			<label aria-describedby="enlarge-headlines-tooltip" id="enlarge-headlines-label" for="enlarge-headlines">Enlarge headlines for featuring most important content on the webpage</label>
 		</div>
 
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="underline-links" name="underline-links">
 			<label for="underline-links">Underline links for easier navigation</label>
 		</div>
 
-		<!-- <div>
-			<label for="letter-spacing">Adjust letter spacing</label>
-			<input type="range" id="letter-spacing" name="letter-spacing" min="1" max="4">
-		</div>
-
-		<div>			
-			<label for="text-size">Adjust text size</label>
-			<input type="range" id="text-size" name="text-size" min="100%" max="400%">
-		</div> -->
-
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="dyslexia-support-font" name="dyslexia-support-font">
-			<label for="dyslexia-support-font">Apply dyslexia friendly font</label>
+			<label for="dyslexia-support-font">Apply dyslexia friendly font for easier reading</label>
 		</div>
 
-		<!-- <div>
-			<input type="checkbox" id="easy-reading" name="easy-reading">
-			<label for="easy-reading">Easy reading</label>
-		</div>
-
-		<div>
-			<input type="checkbox" id="disable-animations" name="disable-animations">
-			<label for="disable-animations">Disable animations</label>
-		</div> -->
-
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="big-cursor" name="big-cursor">
-			<label for="big-cursor">Enlarge mouse cursor</label>
+			<label for="big-cursor">Enlarge mouse cursor to focus more more easily</label>
 		</div>
 
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="enlarge-numbers" name="enlarge-numbers">
-			<label for="enlarge-numbers">Enlarge number values on webpage</label>
+			<label for="enlarge-numbers">Enlarge numberic values to spot them more easily</label>
 		</div>
 
-		<div>
+		<div class="option-wrapper">
 			<input type="checkbox" id="apply-all" name="apply-all">
 			<label for="apply-all">Apply all settings</label>
 		</div>
 
 		<div>
-			<input type="reset" value="Reset settings">
+			<input id="reset" type="reset" value="Reset settings">
 		</div>
 	</form>
 </body>

@@ -7,6 +7,8 @@ function setup() {
         const dylexiaFontFamilyCheckbox = document.getElementById('dyslexia-support-font');
         const enlargeNumbersCheckbox = document.getElementById('enlarge-numbers');
         const bigCursorCheckbox = document.getElementById('big-cursor');
+        const applyAllCheckbox = document.getElementById('apply-all');
+        const restetButton = document.getElementById('reset');
         let settings = {};
 
         chrome.tabs.query({active: true, currentWindow: true}, callback);
@@ -81,6 +83,34 @@ function setup() {
             }
         }
 
+        function applyAllHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.applyAll = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+                enlargeHeadlinesCheckbox.srcElement.checked = true;
+                underlineLinksCheckbox.srcElement.checked = true;
+                dylexiaFontFamilyCheckbox.srcElement.checked = true;
+                enlargeNumbersCheckbox.srcElement.checked = true;
+                bigCursorCheckbox.srcElement.checked = true;
+            }
+        }
+
+        function resetHandler(e) {
+            chrome.tabs.query({active: true, currentWindow: true}, passDataToBrowserActiveTab);
+
+            function passDataToBrowserActiveTab(tabs) {
+                settings.applyAll = e.srcElement.checked;
+                chrome.tabs.sendMessage(tabs[0].id, settings);
+                enlargeHeadlinesCheckbox.srcElement.checked = false;
+                underlineLinksCheckbox.srcElement.checked = false;
+                dylexiaFontFamilyCheckbox.srcElement.checked = false;
+                enlargeNumbersCheckbox.srcElement.checked = false;
+                bigCursorCheckbox.srcElement.checked = false;
+            }
+        }
+
         enlargeHeadlinesCheckbox.addEventListener('change', enlargeHeadlinesHandler);
 
         underlineLinksCheckbox.addEventListener('change', underlineLinksHandler);
@@ -90,6 +120,16 @@ function setup() {
         enlargeNumbersCheckbox.addEventListener('change', enlargeNumbersHandler);
 
         bigCursorCheckbox.addEventListener('change', bigCursorHandler);
+
+        applyAllCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                applyAllHandler;
+            } else {
+                resetHandler;
+            }
+        });
+
+        restetButton.addEventListener('click', resetHandler)
     });
 }
 
