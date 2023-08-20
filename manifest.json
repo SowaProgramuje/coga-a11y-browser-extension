@@ -27,7 +27,8 @@
   },
   "web_accessible_resources": [{
     "resources": [
-      "assets/images/cursor.png"
+      "assets/images/cursor-auto.png",
+      "assets/images/cursor-pointer.png"
     ],
     "matches": ["<all_urls>"]
   }]

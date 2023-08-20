@@ -10,6 +10,10 @@
     font-family: Arial !important;
 }
 
-.coga_big-cursor {
-    cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor.png'), pointer !important;
+.coga_custom-cursor {
+    cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-auto.png'), default;
+}
+
+.coga-custom-grab-cursor {
+    cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-pointer.png'), pointer !important;
 }

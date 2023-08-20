@@ -111,10 +111,22 @@ class CogaExtenstion {
         this.extensionSettings.bigCursor = value;
         this.setCogaSettingsInLocalStorage(this.extensionSettings);
         if (value) {
-            document.body.classList.add('coga_big-cursor');
+            document.body.classList.add('coga_custom-cursor');
         } else {
-            document.body.classList.remove('coga_big-cursor');
+            document.body.classList.remove('coga_custom-cursor');
         }
+
+        const links = this.getElementsByTag('a');
+        const buttons = this.getElementsByTag('button');
+        const labels = this.getElementsByTag('label');
+        const elements = [...links, ...labels, ...buttons]
+        elements.forEach(el => {
+            if (value) {
+                el.classList.add('coga-custom-grab-cursor');
+            } else {
+                el.classList.remove('coga-custom-grab-cursor');
+            }
+        })
     }
 
     numbersSizeHandler(value) {
