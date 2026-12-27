@@ -16,8 +16,9 @@ async function setup() {
   } catch {
     host.textContent = "Unavailable on this page";
     field.hidden = true;
+    document.querySelector("#help").hidden = false;
     statusLine.textContent =
-      "Open a regular website and reload it. Check that COGA has site access. Chrome pages and the Web Store are restricted.";
+      "Open a regular website, refresh the tab and select COGA again. Chrome settings and the Web Store block extensions.";
     return;
   }
   const { key } = site;
@@ -31,7 +32,7 @@ async function setup() {
       "Could not load preferences. Reopen COGA to try again.";
     return;
   }
-  statusLine.textContent = "Changes save on this device.";
+  statusLine.textContent = "Changes save automatically on this device.";
   storage.onChanged.addListener((delta) => {
     if (delta[key]) render(delta[key].newValue);
   });
@@ -44,7 +45,7 @@ async function setup() {
         await storage.set({ [key]: values });
       else await storage.remove(key);
       statusLine.textContent = Object.values(values).some(Boolean)
-        ? "Saved for this site."
+        ? "Saved for this site on this device."
         : "Site preferences cleared.";
     } catch {
       field.disabled = true;

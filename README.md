@@ -1,59 +1,73 @@
 # COGA · Reading preferences for Chrome
 
-Make the session time stand out on a conference schedule, underline links in a guide or change the typeface on a news site. COGA remembers each site's settings on this device. Everything starts off.
+Make numbers stand out on a busy page, put underlines back on links or switch to Arial. Choose what helps on each site. COGA remembers those choices on your device.
 
-<img src="docs/popup.png" width="332" alt="COGA popup with Underline links and Highlight numbers enabled for calendar.example">
+**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/refs/heads/improve/coga-1.1.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
 
-## Install
+<img src="docs/popup.png" width="320" alt="COGA on calendar.example. Underline links and Highlight numbers are on. The other three switches are off."> <img src="docs/popup-dark.png" width="320" alt="The same settings in dark mode.">
 
-1. Download the source ZIP from **Code → Download ZIP** and extract it, or clone this repository. Keep the folder in a stable location.
-2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the folder containing `manifest.json`.
-4. Refresh any tabs that were already open. Open COGA from the Extensions menu on an ordinary website. Pin it for quicker access.
+## Install in Chrome
 
-No build or extension ID edits are needed. Use a current desktop Chrome browser. Version 1.1 uses new storage, so select your preferences again if upgrading from 1.0.
+This is an unpacked Chrome extension. You only need desktop Chrome and the ZIP above. No terminal, account, build or source edits are required.
 
-## Try it
+1. **Extract the ZIP.** Move the extracted folder somewhere permanent, such as Documents. You can rename it to `COGA`.
+2. **Open the extensions page.** Paste `chrome://extensions` into Chrome’s address bar and turn on **Developer mode**.
+3. **Choose Load unpacked.** Select the folder that contains `manifest.json`. Chrome should now list **COGA – Reading preferences**.
+4. **Try it on a website.** Refresh a tab with a regular web page. Open the puzzle-piece menu in the toolbar and select **COGA**. Pin it if you want to keep it handy.
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root and visit [the example schedule](http://127.0.0.1:8000/demo.html). Enable **Highlight numbers** and select **Next session**. The new time and room should light up immediately.
+**Quick check** — Open [Example Domain](https://example.com/), enable **Larger main headings** and watch the title grow. Reload the page to check that the choice sticks. Choose **Reset** to clear it.
 
-![Demo showing 11:15 and room 8 highlighted after changing sessions](docs/schedule.png)
-| Control | Effect |
+<details>
+<summary>Installation help, updates and removal</summary>
+
+| What happened? | What to do |
 | --- | --- |
-| Larger main headings | Scales H1 and level-one ARIA headings to 125%. |
-| Underline links | Adds an underline to anchors with a destination. |
+| Chrome can’t find the manifest | Open the extracted folder. If it contains a second folder, select the one with `manifest.json` directly inside. |
+| The popup says the page is unavailable | Switch away from Chrome settings or the Web Store. Refresh an ordinary website and check COGA’s site access in Chrome’s Extensions menu. |
+| Developer mode is missing | A managed browser may restrict unpacked extensions. Check with the administrator. |
+| You want to update | Replace the files in the original installation folder, then click **Reload** on COGA’s card at `chrome://extensions`. Refresh open tabs. Version 1.0 users need to choose their preferences again. |
+| You want to uninstall | Select **Remove** on COGA’s card, refresh open tabs and delete the folder if you no longer need it. |
+
+</details>
+
+## Five independent settings
+
+All five start off. Use **Apply all** to enable them together or **Reset** to remove the current site’s saved settings. The popup follows your system’s light or dark theme.
+
+| Switch | What changes |
+| --- | --- |
+| Larger main headings | Scales the main heading to 125%, including level-one ARIA headings. |
+| Underline links | Adds an underline to links with a destination. |
 | Use Arial | Requests Arial for common reading elements, with a sans-serif fallback. |
-| Larger pointer | Uses high-contrast arrow and hand cursors. |
-| Highlight numbers | Marks digits, including times and decimals, without replacing page text. Skips code blocks and common editing fields. |
+| Larger pointer | Replaces the standard arrow and hand with larger cursors. |
+| Highlight numbers | Marks numbers, dates and times as the page changes. Skips code blocks and common editing fields. |
 
-Use Tab and Shift+Tab to move, Space to toggle and Enter to activate a button. **Apply all** enables the five options. **Reset** clears them for the current site, including other open tabs on the same origin.
+Use **Tab** or **Shift + Tab** to move between controls, **Space** to toggle a switch and **Enter** to activate a button.
 
-## Why these five?
+### Try it on a changing schedule
 
-Olga Stefaniuk built the first version for her 2023 cognitive science thesis at the University of Silesia in Katowice. The five preferences explore ways to make navigation, headings and numeric information easier to locate. Readers choose what works for them. The underlying [eye-tracking research](https://doi.org/10.1080/0144929X.2018.1551933) did not evaluate COGA. The extension cannot repair missing semantics or establish accessibility compliance.
+In the [sample schedule](docs/demo.html), select **Next session**. The highlights follow the new time and room without changing the text. [Run the demo locally](CONTRIBUTING.md#run-the-demo).
 
-## Privacy and limitations
+![A sample session with 11:15 and room 8 highlighted in yellow.](docs/schedule.png)
 
-Chrome requests access to HTTP and HTTPS pages so the content script can apply saved choices and respond to changing content. You can limit site access in Chrome. The only named API permission is storage. COGA stores the origin (scheme, hostname and port) and five switches locally when you enable an option. Reset or uncheck all options to delete that record. Removing the extension clears all records. No analytics, remote code, network requests or page text storage. Sites may observe styling changes.
+## Why highlight numbers?
 
-Chrome internal pages, the Web Store, local files, embedded frames and shadow trees are outside the supported scope. Site styles and browser policies can interfere with cursors or typography. Enlarging headings can cause wrapping. Try one setting at a time. If controls are unavailable, check site access and refresh the page.
+Olga Stefaniuk built COGA for her 2023 cognitive science thesis at the University of Silesia in Katowice. The four tools she reviewed offered no dedicated support for dyscalculia. That gap prompted a small experiment. Would highlighting numbers help readers locate a price, time or room number?
 
-## Develop and contribute
+COGA lets readers try that idea on their own terms. Browser tests check whether the highlights work. Whether they make a task easier for people with dyscalculia remains an open research question.
 
-Use Node.js 24, npm and the zip utility. Run these commands from the repository root.
+## Privacy and site access
 
-```sh
-npm ci
-npx playwright install chromium --no-shell
-npm run check
-npm test
-npm run package
-```
+COGA needs access to ordinary HTTP and HTTPS pages to apply your settings and follow changes on the page. You can restrict that access in Chrome. The only named API permission is `storage`.
 
-The test suite loads the real extension in a temporary Chrome for Testing profile. It opens the popup document in a separate tab with a fixture site active. It checks per-origin storage, keyboard input, live changes, reset, restricted pages and axe accessibility rules. CI runs against the extracted release archive. The ZIP contains only runtime files and the license.
+- With a preference enabled, COGA saves the site’s origin (scheme, hostname and port) and five switches in local extension storage. Other tabs on the same origin pick up changes.
+- Page text is processed locally for highlighting. COGA sends no network requests and stores no page text. Websites may observe styling changes.
+- Reset or turn off all switches to delete that site’s record. Removing the extension clears all records.
 
-For a manual pass, open the toolbar popup on the demo, test at 200% page zoom, try keyboard-only navigation and a screen reader, and check a second site. Automated checks cannot assess reading comfort.
+Chrome internal pages, the Web Store, local files, embedded frames and shadow trees are outside the supported scope. Site styling can interfere with fonts or cursors. Enlarged headings may wrap.
 
-Issues and pull requests are welcome. Include browser and OS versions, a minimal public example, expected behavior and steps to reproduce. Remove personal data from screenshots. For behavior changes, add a regression test and run the checks above. Keep runtime code local and explain any new permissions.
+## Contributing and license
 
-[ISC license](LICENSE)
+[Report an issue](https://github.com/SowaProgramuje/coga-a11y-browser-extension/issues) or see the [contributor guide](CONTRIBUTING.md) for the demo, tests and packaging instructions.
+
+Copyright © 2023–2026 Olga Stefaniuk. The [ISC license](LICENSE) permits use, modification and distribution, including commercial use. Keep the copyright and permission notices in all copies. The software is provided without warranty.

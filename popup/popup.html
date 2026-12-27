@@ -2,49 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>COGA reading preferences</title>
+    <title>COGA · Reading preferences</title>
     <link rel="stylesheet" href="popup.css" />
     <script defer src="popup.js"></script>
   </head>
   <body>
     <header>
-      <img src="../assets/images/icon-48.png" width="36" height="36" alt="" />
-      <div>
-        <h1>Reading preferences</h1>
-        <p id="host">Checking this page…</p>
+      <div class="brand">
+        <img
+          src="../assets/images/icon-48.png"
+          width="32"
+          height="32"
+          alt=""
+        />COGA
+      </div>
+      <h1>Reading preferences</h1>
+      <div class="site">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" /></svg
+        ><bdi id="host">Checking this page…</bdi>
       </div>
     </header>
     <main>
-      <fieldset disabled>
-        <legend>Adjust this site</legend>
-        <label
-          ><span aria-hidden="true">H1</span>Larger main headings<input
-            type="checkbox"
-            id="headings"
-        /></label>
-        <label
-          ><span aria-hidden="true"><u>ab</u></span
-          >Underline links<input type="checkbox" id="links"
-        /></label>
-        <label
-          ><span aria-hidden="true">Aa</span>Use Arial<input
-            type="checkbox"
-            id="font"
-        /></label>
-        <label
-          ><span aria-hidden="true">↖</span>Larger pointer<input
-            type="checkbox"
-            id="cursor"
-        /></label>
-        <label
-          ><span aria-hidden="true"><mark>12</mark></span
-          >Highlight numbers<input type="checkbox" id="numbers"
-        /></label>
+      <fieldset disabled aria-label="Settings for this site">
+        <div class="choices">
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5v14M14 5v14M4 12h10M17 13l3-2v8" /></svg
+            >Larger main headings<input
+              type="checkbox"
+              role="switch"
+              id="headings"
+          /></label>
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 14l4-4M8 11l-2 2a3.54 3.54 0 0 0 5 5l2-2M11 8l2-2a3.54 3.54 0 0 1 5 5l-2 2"
+              /></svg
+            >Underline links<input type="checkbox" role="switch" id="links"
+          /></label>
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 19L7 5l5 14M4 14h6M21 19v-6a3 3 0 0 0-5.7-1M21 14h-3a2.5 2.5 0 0 0 0 5q2 0 3-2"
+              /></svg
+            >Use Arial<input type="checkbox" role="switch" id="font"
+          /></label>
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 3l16 10-7 1-3 7Z" /></svg
+            >Larger pointer<input type="checkbox" role="switch" id="cursor"
+          /></label>
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="1"
+                y="4"
+                width="22"
+                height="16"
+                rx="4"
+                stroke="none"
+                fill="#ffdc63"
+              />
+              <path
+                stroke="#203c35"
+                d="M6 10l2-2v8M13 10a2.5 2.5 0 0 1 5 0c0 2-4 4-5 6h5"
+              /></svg
+            >Highlight numbers<input type="checkbox" role="switch" id="numbers"
+          /></label>
+        </div>
         <footer>
-          <button id="all">Apply all</button><button id="reset">Reset</button>
+          <button id="all">Apply all</button>
+          <button id="reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6M4 10a8 8 0 1 1 2 7" /></svg
+            >Reset
+          </button>
         </footer>
       </fieldset>
       <p role="status"></p>
+      <details id="help" hidden>
+        <summary>Still unavailable?</summary>
+        <p>
+          Open the Extensions menu in Chrome. Find COGA, open its menu and check
+          that it has permission to run on this site. Then refresh the page.
+        </p>
+      </details>
     </main>
   </body>
 </html>

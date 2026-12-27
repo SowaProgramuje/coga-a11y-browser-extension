@@ -97,6 +97,11 @@ test("restricted page guidance", async () => {
     "Open a regular website",
   );
   await expect(panel.locator("fieldset")).toBeHidden();
+  await panel.getByText("Still unavailable?").click();
+  await expect(panel.getByText(/permission to run/)).toBeVisible();
+  expect((await new AxeBuilder({ page: panel }).analyze()).violations).toEqual(
+    [],
+  );
 });
 test("each preference can be changed independently", async () => {
   for (const id of ["headings", "cursor", "font", "numbers", "links"]) {
@@ -120,15 +125,23 @@ test("popup fits and the page keeps its own storage", async () => {
   expect(await site.evaluate(() => ({ ...localStorage }))).toEqual({
     app: "private",
   });
-  await panel.setViewportSize({ width: 332, height: 600 });
+  await panel.setViewportSize({ width: 360, height: 600 });
   expect(await panel.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    332,
+    360,
   );
   expect(
     await panel.locator("body").evaluate((el) => el.offsetHeight),
   ).toBeLessThan(600);
-  if (process.env.PREVIEW)
-    await panel.locator("body").screenshot({ path: "docs/popup.png" });
+  if (process.env.PREVIEW) {
+    await panel.mouse.move(1, 1);
+    for (const mode of ["light", "dark"]) {
+      await panel.emulateMedia({ colorScheme: mode });
+      await panel.locator("body").screenshot({
+        path: mode === "light" ? "docs/popup.png" : "docs/popup-dark.png",
+      });
+    }
+    await panel.emulateMedia({ colorScheme: "light" });
+  }
 });
 test("numbers follow moved, editable and removed text", async () => {
   await panel.locator("#numbers").check();
@@ -155,4 +168,36 @@ test("conference demo keeps new sessions highlighted", async () => {
   await expect.poll(ranges).toEqual(["11:15", "8"]);
   if (process.env.PREVIEW)
     await site.locator("section").screenshot({ path: "docs/schedule.png" });
+});
+for (const mode of ["dark", "forced-colors"]) {
+  test("readable controls with " + mode, async () => {
+    try {
+      await panel.emulateMedia(
+        mode === "dark" ? { colorScheme: "dark" } : { forcedColors: "active" },
+      );
+      const toggle = panel.getByRole("switch", { name: "Highlight numbers" });
+      await toggle.focus();
+      await panel.keyboard.press("Space");
+      await expect(toggle).toBeChecked();
+      await expect.poll(ranges).toHaveLength(2);
+      await expect(toggle).toHaveCSS("outline-style", "solid");
+      if (mode === "forced-colors")
+        await expect(toggle).toHaveCSS("appearance", "auto");
+      else
+        expect(
+          (await new AxeBuilder({ page: panel }).analyze()).violations,
+        ).toEqual([]);
+    } finally {
+      await panel.emulateMedia({ colorScheme: "light", forcedColors: "none" });
+    }
+  });
+}
+test("long host names wrap within the popup", async () => {
+  await open(
+    "a-very-long-hostname-for-testing.portal.international.calendar.example",
+  );
+  expect(await panel.evaluate(() => document.body.scrollWidth)).toBe(360);
+  expect(
+    await panel.locator("body").evaluate((el) => el.offsetHeight),
+  ).toBeLessThan(600);
 });
