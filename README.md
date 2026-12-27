@@ -2,7 +2,7 @@
 
 Make numbers stand out on a busy page, put underlines back on links or switch to Arial. Choose what helps on each site. COGA remembers those choices on your device.
 
-**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/7f8aa1af4633b542d319c08f904b2ec1db0e5032.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
+**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/9226baa57c3e5c4317cc4545bfe0235e55ddff0b.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
 
 ## See COGA in action
 
@@ -53,7 +53,7 @@ All six start off. Use **Apply all** to enable them together or **Reset** to rem
 
 Use **Tab** or **Shift + Tab** to move between controls, **Space** to toggle a switch and **Enter** to activate a button.
 
-**A note on alignment** — Full justification can leave wide gaps between words, especially in narrow columns. The [British Dyslexia Association’s style guide](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf) recommends left alignment for English text. Justification is an individual choice. It starts off and is included in **Apply all**.
+**A note on alignment** — Full justification can leave wide gaps between words, especially in narrow columns. The [British Dyslexia Association’s style guide](https://www.bumc.bu.edu/jmedday/files/2025/05/Dyslexia-Style-Guide-2023-BDA-Style-Guide-2023.pdf#page=3) recommends left alignment for English text. Justification is an individual choice. It starts off and is included in **Apply all**.
 
 ### Try it on a changing schedule
 
