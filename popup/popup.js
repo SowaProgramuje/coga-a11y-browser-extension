@@ -24,6 +24,7 @@ async function setup() {
   }
   const { key } = site;
   host.textContent = site.host;
+  if (site.host.length > 32) document.body.classList.add("long-host");
   const storage = chrome.storage.local;
   try {
     render((await storage.get(key))[key]);

@@ -225,3 +225,14 @@ details p {
   text-align: left;
   margin: 6px 0 0;
 }
+
+/* Leave room for a wrapped origin without truncating the site name. */
+.long-host {
+  padding-block: 14px;
+}
+.long-host h1 {
+  margin-top: 10px;
+}
+.long-host fieldset {
+  margin-top: 12px;
+}
