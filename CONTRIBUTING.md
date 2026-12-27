@@ -44,7 +44,7 @@ Use a test profile with the extension pinned. Note the initial VoiceOver setting
 1. Enable VoiceOver in System Settings → Accessibility → VoiceOver. Open a regular site and select COGA from the Chrome toolbar.
 2. Check that focus starts on Reading preferences. Confirm the site is available as context. The autosave hint should stay readable without interrupting the opening announcement.
 3. Tab to each switch. Listen for its name, role and state. Use Space to toggle it, then check it again with VoiceOver. Try Control + Option + Right Arrow and Control + Option + Space as well.
-4. Activate Apply all after enabling just one switch. Verify that focus stays on the button, all switches are on and the status confirms all five settings were enabled.
+4. Activate Apply all after enabling just one switch. Verify that focus stays on the button, all switches are on and the status confirms all six settings were enabled.
 5. Activate Reset. Check for confirmation that settings are off and preferences were cleared. Reopen the popup and verify all switches remain off.
 6. Press Escape, verify return to Chrome and restore the initial VoiceOver setting.
 

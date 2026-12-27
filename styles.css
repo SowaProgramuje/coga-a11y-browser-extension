@@ -81,3 +81,25 @@ html.coga-reading-cursor
       16 3,
     pointer !important;
 }
+
+/* Only change paragraphs. Preserve the final line, language and reading direction. */
+html.coga-reading-justify
+  p:not(
+    :is(
+        [contenteditable],
+        [role="textbox"],
+        [role="button"],
+        form,
+        button,
+        nav,
+        pre,
+        code,
+        textarea,
+        table,
+        [role="navigation"]
+      )
+      *
+  ):not([contenteditable], [role="textbox"], [role="button"]) {
+  text-align: justify !important;
+  text-align-last: auto !important;
+}

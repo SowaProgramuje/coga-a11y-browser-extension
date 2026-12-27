@@ -49,6 +49,7 @@ test("all controls, live updates and lossless reset", async () => {
     "underline",
   );
   await expect(site.locator("p")).toHaveCSS("font-family", /Arial/);
+  await expect(site.locator("p")).toHaveCSS("text-align", "justify");
   await expect(site.locator("a")).toHaveCSS("cursor", /svg.*pointer/);
   await expect.poll(ranges).toEqual(["42", "12:30"]);
   expect(await site.locator("body").innerHTML()).toBe(original);
@@ -104,7 +105,14 @@ test("restricted page guidance", async () => {
   );
 });
 test("each preference can be changed independently", async () => {
-  for (const id of ["headings", "cursor", "font", "numbers", "links"]) {
+  for (const id of [
+    "headings",
+    "cursor",
+    "font",
+    "numbers",
+    "links",
+    "justify",
+  ]) {
     const option = panel.locator("#" + id);
     await option.check();
     await expect
@@ -206,6 +214,7 @@ test("keyboard order, accessible names and changes to switch states", async () =
     "Larger main headings",
     "Underline links",
     "Use Arial",
+    "Justify paragraphs",
     "Larger pointer",
     "Highlight numbers",
   ];
@@ -228,9 +237,9 @@ test("keyboard order, accessible names and changes to switch states", async () =
   await panel.keyboard.press("Tab");
   await expect(group.getByRole("button", { name: "Apply all" })).toBeFocused();
   await panel.keyboard.press("Enter");
-  await expect(group.getByRole("switch", { checked: true })).toHaveCount(5);
+  await expect(group.getByRole("switch", { checked: true })).toHaveCount(6);
   await expect(panel.getByRole("status")).toContainText(
-    "All five settings enabled",
+    "All six settings enabled",
   );
   {
     const cdp = await context.newCDPSession(panel);
@@ -252,7 +261,7 @@ test("keyboard order, accessible names and changes to switch states", async () =
   await panel.keyboard.press("Tab");
   await expect(group.getByRole("button", { name: "Reset" })).toBeFocused();
   await panel.keyboard.press("Enter");
-  await expect(group.getByRole("switch", { checked: false })).toHaveCount(5);
+  await expect(group.getByRole("switch", { checked: false })).toHaveCount(6);
   await expect(panel.getByRole("status")).toContainText("cleared");
   await panel.keyboard.press("Shift+Tab");
   await expect(group.getByRole("button", { name: "Apply all" })).toBeFocused();
@@ -269,4 +278,46 @@ test("popup reflows at 320 CSS pixels with enlarged text", async () => {
   expect(widths).toEqual([320, "32px"]);
   await panel.locator("#reset").focus();
   await expect(panel.locator("#reset")).toBeInViewport({ ratio: 1 });
+});
+test("justification is opt-in, follows new paragraphs and restores site alignment", async () => {
+  const toggle = panel.getByRole("switch", { name: "Justify paragraphs" });
+  await expect(toggle).not.toBeChecked();
+  await site.evaluate(() => {
+    document.querySelector("p").style.textAlign = "center";
+    for (const tag of ["nav", "form", "pre", "button", "code", "div"]) {
+      const parent = document.createElement(tag);
+      if (tag === "div") parent.contentEditable = "true";
+      parent.append(document.createElement("p"));
+      parent.firstChild.textContent = "Original alignment";
+      document.body.append(parent);
+    }
+  });
+  const prose = site.locator("body > p").first();
+  await expect(prose).toHaveCSS("text-align", "center");
+  await toggle.press("Space");
+  await expect(prose).toHaveCSS("text-align", "justify");
+  await expect(prose).toHaveCSS("text-align-last", "auto");
+  for (const e of await site
+    .locator("h1,nav p,form p,pre p,button p,code p,div p")
+    .all())
+    await expect(e).not.toHaveCSS("text-align", "justify");
+  await site.evaluate(() =>
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<p dir="rtl">مرحبا بالعالم</p>',
+    ),
+  );
+  await expect(site.locator("[dir=rtl]")).toHaveCSS("text-align", "justify");
+  await expect(site.locator("[dir=rtl]")).toHaveCSS("direction", "rtl");
+  await toggle.uncheck();
+  await expect(prose).toHaveCSS("text-align", "center");
+  await toggle.check();
+  await site.reload();
+  await expect(prose).toHaveCSS("text-align", "justify");
+  await open("another.example");
+  await expect(toggle).not.toBeChecked();
+  await open();
+  await expect(toggle).toBeChecked();
+  await panel.locator("#reset").click();
+  await expect(prose).not.toHaveCSS("text-align", "justify");
 });

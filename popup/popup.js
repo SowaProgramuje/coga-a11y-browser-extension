@@ -50,7 +50,7 @@ async function setup() {
       else await storage.remove(key);
       hint.hidden = true;
       if (action === "all")
-        statusLine.textContent = "All five settings enabled for this site.";
+        statusLine.textContent = "All six settings enabled for this site.";
       else if (action === "reset")
         statusLine.textContent = "All settings off. Site preferences cleared.";
       else

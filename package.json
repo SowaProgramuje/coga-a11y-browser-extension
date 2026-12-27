@@ -1,7 +1,7 @@
 {
   "name": "coga-extension",
-  "version": "1.1.0",
-  "description": "Five per-site reading preferences for Chrome",
+  "version": "1.2.0",
+  "description": "Six per-site reading preferences for Chrome",
   "scripts": {
     "test": "playwright test --workers=1",
     "check": "prettier --check \"*.js\" \"*.css\" \"*.json\" popup tests",

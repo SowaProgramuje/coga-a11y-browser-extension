@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "minimum_chrome_version": "105",
   "name": "COGA – Reading preferences",
-  "version": "1.1.0",
-  "description": "Adjust headings, links, fonts, numbers and the pointer. Save your choices separately for each site.",
+  "version": "1.2.0",
+  "description": "Adjust headings, links, fonts, paragraph alignment, numbers and the pointer. Save your choices separately for each site.",
   "icons": {
     "16": "assets/images/icon-16.png",
     "48": "assets/images/icon-48.png",

@@ -48,7 +48,7 @@
     dirty.forEach(scan);
   });
   function apply(settings = {}) {
-    for (const name of ["headings", "links", "font", "cursor"]) {
+    for (const name of ["headings", "links", "font", "justify", "cursor"]) {
       root.classList.toggle("coga-reading-" + name, settings[name] === true);
     }
     if (Boolean(numbers) === Boolean(settings.numbers)) return;

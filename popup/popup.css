@@ -101,7 +101,7 @@ fieldset {
 }
 label {
   position: relative;
-  min-height: 54px;
+  min-height: 50px;
   padding: 8px 14px;
   gap: 12px;
   font-weight: 500;
