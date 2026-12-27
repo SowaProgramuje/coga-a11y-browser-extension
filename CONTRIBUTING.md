@@ -36,3 +36,16 @@ The tests load COGA into a temporary Chrome for Testing profile. They open the p
 CI tests the extracted archive. The generated `coga-<version>.zip` contains the extension files and the ISC license. Keep the version in the manifest and package metadata in sync. Check the README download link before merging or releasing from another branch.
 
 For a manual pass, open the real toolbar popup and try the demo at 200% page zoom, keyboard-only navigation, a screen reader and a second website. Automated checks cannot assess reading comfort.
+
+## Repeat the VoiceOver check on macOS
+
+Use a test profile with the extension pinned. Note the initial VoiceOver setting so you can restore it. Avoid other speech or window sharing during the check.
+
+1. Enable VoiceOver in System Settings → Accessibility → VoiceOver. Open a regular site and select COGA from the Chrome toolbar.
+2. Check that focus starts on Reading preferences. Confirm the site is available as context. The autosave hint should stay readable without interrupting the opening announcement.
+3. Tab to each switch. Listen for its name, role and state. Use Space to toggle it, then check it again with VoiceOver. Try Control + Option + Right Arrow and Control + Option + Space as well.
+4. Activate Apply all after enabling just one switch. Verify that focus stays on the button, all switches are on and the status confirms all five settings were enabled.
+5. Activate Reset. Check for confirmation that settings are off and preferences were cleared. Reopen the popup and verify all switches remain off.
+6. Press Escape, verify return to Chrome and restore the initial VoiceOver setting.
+
+Record what you actually hear separately from the states exposed in the accessibility tree. Include browser and macOS versions when reporting discrepancies.

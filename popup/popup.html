@@ -16,7 +16,7 @@
           alt=""
         />COGA
       </div>
-      <h1>Reading preferences</h1>
+      <h1 tabindex="-1" aria-describedby="host">Reading preferences</h1>
       <div class="site">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -26,7 +26,11 @@
       </div>
     </header>
     <main>
-      <fieldset disabled aria-label="Settings for this site">
+      <fieldset
+        disabled
+        aria-label="Settings for this site"
+        aria-describedby="host"
+      >
         <div class="choices">
           <label
             ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -82,7 +86,8 @@
           </button>
         </footer>
       </fieldset>
-      <p role="status"></p>
+      <p role="status" aria-atomic="true"></p>
+      <p id="hint" hidden>Changes save automatically on this device.</p>
       <details id="help" hidden>
         <summary>Still unavailable?</summary>
         <p>

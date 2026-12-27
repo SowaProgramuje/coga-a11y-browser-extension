@@ -1,5 +1,6 @@
 const field = document.querySelector("fieldset");
 const statusLine = document.querySelector("[role=status]");
+const hint = document.getElementById("hint");
 const host = document.querySelector("#host");
 const inputs = [...field.querySelectorAll("input")];
 function render(values = {}) {
@@ -32,11 +33,14 @@ async function setup() {
       "Could not load preferences. Reopen COGA to try again.";
     return;
   }
-  statusLine.textContent = "Changes save automatically on this device.";
+  // Keep the passive hint out of the live region on open.
+  hint.hidden = false;
+  if (document.activeElement === document.body)
+    document.querySelector("h1").focus();
   storage.onChanged.addListener((delta) => {
     if (delta[key]) render(delta[key].newValue);
   });
-  async function save() {
+  async function save(action) {
     const values = Object.fromEntries(
       inputs.map((input) => [input.id, input.checked]),
     );
@@ -44,19 +48,26 @@ async function setup() {
       if (Object.values(values).some(Boolean))
         await storage.set({ [key]: values });
       else await storage.remove(key);
-      statusLine.textContent = Object.values(values).some(Boolean)
-        ? "Saved for this site on this device."
-        : "Site preferences cleared.";
+      hint.hidden = true;
+      if (action === "all")
+        statusLine.textContent = "All five settings enabled for this site.";
+      else if (action === "reset")
+        statusLine.textContent = "All settings off. Site preferences cleared.";
+      else
+        statusLine.textContent = Object.values(values).some(Boolean)
+          ? "Saved for this site on this device."
+          : "Site preferences cleared.";
     } catch {
+      hint.hidden = true;
       field.disabled = true;
       statusLine.textContent = "Could not save. Reopen COGA to try again.";
     }
   }
-  field.addEventListener("change", save);
+  field.addEventListener("change", () => save());
   for (const id of ["all", "reset"])
     document.getElementById(id).onclick = () => {
       for (const input of inputs) input.checked = id === "all";
-      save();
+      save(id);
     };
 }
 setup();

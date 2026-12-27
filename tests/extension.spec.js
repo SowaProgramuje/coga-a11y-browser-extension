@@ -210,14 +210,18 @@ test("keyboard order, accessible names and changes to switch states", async () =
     "Highlight numbers",
   ];
   const group = panel.getByRole("group", { name: "Settings for this site" });
+  await expect(panel.getByRole("status")).toBeEmpty();
+  const heading = panel.getByRole("heading", { name: "Reading preferences" });
+  await expect(heading).toHaveAccessibleDescription("calendar.example");
+  await expect(group).toHaveAccessibleDescription("calendar.example");
+  expect(await panel.evaluate(() => document.activeElement.tagName)).toBe("H1");
   const switches = group.getByRole("switch");
   await expect(switches).toHaveCount(names.length);
   for (const [index, name] of names.entries()) {
     const control = switches.nth(index);
     await expect(control).toHaveAccessibleName(name);
     await expect(control).not.toBeChecked();
-    if (index === 0) await control.focus();
-    else await panel.keyboard.press("Tab");
+    await panel.keyboard.press("Tab");
     await expect(control).toBeFocused();
     await expect(control).toHaveCSS("outline-style", "solid");
   }
@@ -225,7 +229,9 @@ test("keyboard order, accessible names and changes to switch states", async () =
   await expect(group.getByRole("button", { name: "Apply all" })).toBeFocused();
   await panel.keyboard.press("Enter");
   await expect(group.getByRole("switch", { checked: true })).toHaveCount(5);
-  await expect(panel.getByRole("status")).toContainText("Saved");
+  await expect(panel.getByRole("status")).toContainText(
+    "All five settings enabled",
+  );
   {
     const cdp = await context.newCDPSession(panel);
     const { nodes } = await cdp.send("Accessibility.getFullAXTree");
