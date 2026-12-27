@@ -1,35 +1,24 @@
 {
   "manifest_version": 3,
-  "name": "Coga accessibility extention",
-  "version": "1.0",
-
-  "description": "Providing better web browsing experience for people with neurodevelopmental disorders",
+  "minimum_chrome_version": "105",
+  "name": "COGA – Reading preferences",
+  "version": "1.1.0",
+  "description": "Adjust headings, links, fonts, numbers and the pointer. Save your choices separately for each site.",
   "icons": {
-    "48": "assets/images/icon-48.png"
+    "16": "assets/images/icon-16.png",
+    "48": "assets/images/icon-48.png",
+    "128": "assets/images/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "COGA reading preferences",
+    "default_popup": "popup/popup.html"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": ["https://*/*", "http://*/*"],
       "js": ["content.js"],
       "css": ["styles.css"]
     }
-  ],
-  "permissions": [
-    "activeTab",
-    "contextMenus",
-    "storage",
-    "tabs",
-    "scripting"
-  ],
-  "action": {
-    "default_popup": "popup/popup.html",
-    "defaul_title": "Coga accessibility extention"
-  },
-  "web_accessible_resources": [{
-    "resources": [
-      "assets/images/cursor-auto.png",
-      "assets/images/cursor-pointer.png"
-    ],
-    "matches": ["<all_urls>"]
-  }]
+  ]
 }

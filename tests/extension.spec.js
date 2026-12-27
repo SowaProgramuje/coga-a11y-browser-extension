@@ -1,0 +1,158 @@
+const { test, expect, chromium } = require("@playwright/test");
+const { AxeBuilder } = require("@axe-core/playwright");
+const path = require("node:path");
+const dir = path.resolve(process.env.COGA_DIR || ".");
+let context, site, panel, url;
+test.beforeAll(async () => {
+  context = await chromium.launchPersistentContext("", {
+    channel: "chromium",
+    args: ["--disable-extensions-except=" + dir, "--load-extension=" + dir],
+  });
+  panel = context.pages()[0];
+  await panel.goto("chrome://extensions/");
+  const item = panel.locator("extensions-item").filter({ hasText: "COGA" });
+  const id = await item.getAttribute("id", { timeout: 5000 });
+  url = "chrome-extension://" + id + "/popup/popup.html";
+  await context.route("https://*.example/**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><html lang="en"><title>Schedule</title><style>body{font-family:Georgia}a{text-decoration:none}</style><h1>Meet <em>us</em></h1><a href="/visit">Visit</a><p>Room 42 at 12:30 &lt;img&gt;</p><code>99</code><div contenteditable>23</div><textarea>12</textarea></html>`,
+    }),
+  );
+  site = await context.newPage();
+});
+test.afterAll(async () => context?.close());
+async function open(host = "calendar.example") {
+  await site.bringToFront();
+  await site.goto("https://" + host + "/");
+  await panel.goto(url);
+  await expect(panel.locator("#host")).toHaveText(host);
+  await expect(panel.locator("#links")).toBeEnabled();
+}
+const ranges = () =>
+  site.evaluate(() =>
+    Array.from(CSS.highlights.get("coga-reading-numbers") || [], (r) =>
+      r.startContainer.data.slice(r.startOffset, r.endOffset),
+    ),
+  );
+test.beforeEach(async () => {
+  await open();
+  await panel.evaluate(() => chrome.storage.local.clear());
+  await expect(panel.locator("#links")).not.toBeChecked();
+});
+test("all controls, live updates and lossless reset", async () => {
+  const original = await site.locator("body").innerHTML();
+  await panel.locator("#all").click();
+  await expect(site.locator("h1")).toHaveCSS("zoom", "1.25");
+  await expect(site.locator("a")).toHaveCSS(
+    "text-decoration-line",
+    "underline",
+  );
+  await expect(site.locator("p")).toHaveCSS("font-family", /Arial/);
+  await expect(site.locator("a")).toHaveCSS("cursor", /svg.*pointer/);
+  await expect.poll(ranges).toEqual(["42", "12:30"]);
+  expect(await site.locator("body").innerHTML()).toBe(original);
+  await site.evaluate(() => {
+    document.querySelector("p").firstChild.data = "Gate ٤";
+    document.body.append(" on 2026-03-01");
+  });
+  await expect.poll(ranges).toEqual(["٤", "2026-03-01"]);
+  await panel.locator("#reset").click();
+  await expect.poll(ranges).toEqual([]);
+  await expect(site.locator("html")).not.toHaveClass(/coga-reading/);
+  await expect(site.locator("p")).toHaveText("Gate ٤");
+  expect(await panel.evaluate(() => chrome.storage.local.get())).toEqual({});
+});
+test("keyboard, persistence, same-site tabs and isolation", async () => {
+  await panel.locator("#links").press("Space");
+  await panel.locator("#numbers").check();
+  await expect.poll(ranges).toHaveLength(2);
+  await site.reload();
+  await panel.reload();
+  await expect(panel.locator("#numbers")).toBeChecked();
+  await expect(site.locator("a")).toHaveCSS(
+    "text-decoration-line",
+    "underline",
+  );
+  const other = await context.newPage();
+  await other.goto(site.url());
+  await expect
+    .poll(() => other.locator("html").getAttribute("class"))
+    .toContain("coga-reading-links");
+  await open("other.example");
+  await expect(panel.locator("input:checked")).toHaveCount(0);
+  await open();
+  await panel.locator("#reset").click();
+  await expect(other.locator("html")).not.toHaveClass(/coga-reading/);
+  await other.close();
+});
+test("popup accessibility", async () => {
+  const report = await new AxeBuilder({ page: panel }).analyze();
+  expect(report.violations).toEqual([]);
+});
+test("restricted page guidance", async () => {
+  await site.goto("chrome://version/");
+  await panel.reload();
+  await expect(panel.getByRole("status")).toContainText(
+    "Open a regular website",
+  );
+  await expect(panel.locator("fieldset")).toBeHidden();
+});
+test("each preference can be changed independently", async () => {
+  for (const id of ["headings", "cursor", "font", "numbers", "links"]) {
+    const option = panel.locator("#" + id);
+    await option.check();
+    await expect
+      .poll(() => panel.evaluate(() => chrome.storage.local.get()))
+      .toMatchObject({ "site:https://calendar.example": { [id]: true } });
+    await expect(panel.locator("input:checked")).toHaveCount(1);
+    await option.uncheck();
+    await expect
+      .poll(() => panel.evaluate(() => chrome.storage.local.get()))
+      .toEqual({});
+  }
+});
+test("popup fits and the page keeps its own storage", async () => {
+  await site.evaluate(() => localStorage.setItem("app", "private"));
+  await panel.locator("#links").check();
+  await panel.locator("#numbers").check();
+  await expect.poll(ranges).toHaveLength(2);
+  expect(await site.evaluate(() => ({ ...localStorage }))).toEqual({
+    app: "private",
+  });
+  await panel.setViewportSize({ width: 332, height: 600 });
+  expect(await panel.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    332,
+  );
+  expect(
+    await panel.locator("body").evaluate((el) => el.offsetHeight),
+  ).toBeLessThan(600);
+  if (process.env.PREVIEW)
+    await panel.locator("body").screenshot({ path: "docs/popup.png" });
+});
+test("numbers follow moved, editable and removed text", async () => {
+  await panel.locator("#numbers").check();
+  await expect.poll(ranges).toHaveLength(2);
+  await site.evaluate(
+    () => (document.querySelector("p").contentEditable = "true"),
+  );
+  await expect.poll(ranges).toEqual([]);
+  await site.evaluate(() =>
+    document.querySelector("p").removeAttribute("contenteditable"),
+  );
+  await expect.poll(ranges).toHaveLength(2);
+  await site.evaluate(() => document.querySelector("p").remove());
+  await expect.poll(ranges).toEqual([]);
+});
+test("conference demo keeps new sessions highlighted", async () => {
+  await site.route("https://calendar.example/demo", (route) =>
+    route.fulfill({ path: "docs/demo.html" }),
+  );
+  await site.goto("https://calendar.example/demo");
+  await panel.locator("#numbers").check();
+  await expect.poll(ranges).toEqual(["10:30", "12"]);
+  await site.getByRole("button", { name: "Next session" }).click();
+  await expect.poll(ranges).toEqual(["11:15", "8"]);
+  if (process.env.PREVIEW)
+    await site.locator("section").screenshot({ path: "docs/schedule.png" });
+});

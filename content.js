@@ -1,189 +1,92 @@
-// COGA Extension - Cognitive Accessibility Browser Extension
-
-console.log('COGA extension; content script active');
-
-const cogaCookieName = 'CogaExtenstionSettings';
-
-const defaultSettings = {
-    enlargeHeadlines: false,
-    underlineLinks: false,
-    dylexiaFontFamily: false,
-    bigCursor: false,
-    enlargeNumbers: false,
-    applyAll: false,
-    resetAll: false
-}
-
-class CogaExtenstion {
-    constructor(settings) {
-        this.extensionSettings = {
-            enlargeHeadlines: settings.enlargeHeadlines,
-            underlineLinks: settings.underlineLinks,
-            dylexiaFontFamily: settings.dylexiaFontFamily,
-            bigCursor: settings.bigCursor,
-            enlargeNumbers: settings.enlargeNumbers,
-            applyAll: settings.applyAll,
-            resetAll: settings.resetAll,
-        }
-
-        this.userSettingsHandler();
-        this.executeAll();
+(() => {
+  const key = "site:" + location.origin;
+  const root = document.documentElement;
+  const highlightName = "coga-reading-numbers";
+  const skip =
+    'script,style,noscript,textarea,input,select,pre,code,kbd,samp,svg,math,[role="textbox"],[contenteditable]:not([contenteditable="false"])';
+  // Track ranges by text node so live pages only rescan changed subtrees.
+  let numbers;
+  let ranges;
+  function update(node) {
+    for (const range of ranges.get(node) || []) numbers.delete(range);
+    ranges.delete(node);
+    if (
+      !node.isConnected ||
+      !node.parentElement ||
+      !/\p{Nd}/u.test(node.data) ||
+      node.parentElement.closest(skip)
+    )
+      return;
+    const matches = [];
+    for (const match of node.data.matchAll(
+      /\p{Nd}+(?:[.,:/\u00a0\u202f-]\p{Nd}+)*/gu,
+    )) {
+      const range = new StaticRange({
+        startContainer: node,
+        endContainer: node,
+        startOffset: match.index,
+        endOffset: match.index + match[0].length,
+      });
+      numbers.add(range);
+      matches.push(range);
     }
-
-    userSettingsHandler() {
-        const userSettings = this.getCogaSettingsFromLocalStorage();
-        if (userSettings) {
-            Object.keys(this.extensionSettings).forEach((key) => {
-                this.extensionSettings[key] = userSettings[key];
-            });
-        } else {
-            this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        }
+    ranges.set(node, matches);
+  }
+  function scan(node) {
+    if (node.nodeType === Node.TEXT_NODE) return update(node);
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) update(walker.currentNode);
+  }
+  const changes = new MutationObserver((records) => {
+    const dirty = new Set();
+    for (const record of records) {
+      if (record.type === "childList") {
+        record.addedNodes.forEach((node) => dirty.add(node));
+        record.removedNodes.forEach((node) => dirty.add(node));
+      } else dirty.add(record.target);
     }
-
-    headlinesSizeHandler(value) {
-        this.extensionSettings.enlargeHeadlines = value;
-        this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        const h1 = this.getElementsByTag('h1');
-        h1.forEach(el => {
-            if (value) {
-                el.classList.add('coga_enlargeH1');
-                if (el.children.length) {
-                    el.childNodes.forEach(child =>
-                        child.classList.add('coga_enlargeH1')
-                    )
-                }
-            } else {
-                el.classList.remove('coga_enlargeH1');
-                if (el.children.length) {
-                    el.childNodes.forEach(child => 
-                        child.classList.remove('coga_enlargeH1')
-                    )
-                }
-            }
-        })
+    dirty.forEach(scan);
+  });
+  function apply(settings = {}) {
+    for (const name of ["headings", "links", "font", "cursor"]) {
+      root.classList.toggle("coga-reading-" + name, settings[name] === true);
     }
-
-    underlineLinksHandler(value) {
-        this.extensionSettings.underlineLinks = value;
-        this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        const links = this.getElementsByTag('a');
-        links.forEach(el => {
-            if (value) {
-                el.classList.add('coga_underline');
-            } else {
-                el.classList.remove('coga_underline');
-            }
-        })
+    if (Boolean(numbers) === Boolean(settings.numbers)) return;
+    changes.disconnect();
+    if (numbers) CSS.highlights.delete(highlightName);
+    numbers = null;
+    ranges = null;
+    if (settings.numbers && document.body) {
+      numbers = new Highlight();
+      ranges = new WeakMap();
+      scan(document.body);
+      CSS.highlights.set(highlightName, numbers);
+      changes.observe(root, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["contenteditable", "role"],
+      });
     }
-
-    dylexiaFontFamilyHandler(value) {
-        this.extensionSettings.dylexiaFontFamily = value;
-        this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        if (value) {
-            document.body.classList.add('coga_open-dyslexic');
-        } else {
-            document.body.classList.remove('coga_open-dyslexic');
-        }
+  }
+  let revision = 0;
+  async function refresh() {
+    const current = ++revision;
+    const data = await chrome.storage.local.get(key);
+    if (current === revision) apply(data[key]);
+  }
+  chrome.storage.local.onChanged.addListener((delta) => {
+    if (delta[key]) {
+      revision++;
+      apply(delta[key].newValue);
     }
-
-    cursorSizeHandler(value) {
-        this.extensionSettings.bigCursor = value;
-        this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        if (value) {
-            document.body.classList.add('coga_custom-cursor');
-        } else {
-            document.body.classList.remove('coga_custom-cursor');
-        }
-
-        const links = this.getElementsByTag('a');
-        const buttons = this.getElementsByTag('button');
-        const labels = this.getElementsByTag('label');
-        const elements = [...links, ...labels, ...buttons]
-        elements.forEach(el => {
-            if (value) {
-                el.classList.add('coga-custom-grab-cursor');
-            } else {
-                el.classList.remove('coga-custom-grab-cursor');
-            }
-        })
-    }
-
-    numbersSizeHandler(value) {
-        this.extensionSettings.enlargeNumbers = value;
-        this.setCogaSettingsInLocalStorage(this.extensionSettings);
-        if (value) {
-            const spans = this.getElementsByTag('span');
-            const labels = this.getElementsByTag('label');
-            const divs = this.getElementsByTag('div');
-            const paragrafs = this.getElementsByTag('p');
-            const h1 = this.getElementsByTag('h1');
-            const elements = [...divs, ...labels, ...spans, ...paragrafs, ...h1];
-            elements.forEach(el => {
-                if (el.childElementCount === 0) {
-                    let textWitnBoldNumbers = el.innerText.replace(/\d+/g, this.addBoldElement);
-                    el.innerHTML = textWitnBoldNumbers;
-                }
-            })
-        } else {
-            console.log('numbersideHandler')
-        }
-    }
-
-    addBoldElement(match) {
-        return `<b style="color: blue">${match}</b>`;
-    }
-
-    applyAllHandler() {
-        this.headlinesSizeHandler(true);
-        this.underlineLinksHandler(true);
-        this.dylexiaFontFamilyHandler(true);
-        this.numbersSizeHandler(true);
-        this.cursorSizeHandler(true);
-    }
-
-    resetAllHandler() {
-        this.headlinesSizeHandler(false);
-        this.underlineLinksHandler(false);
-        this.dylexiaFontFamilyHandler(false);
-        this.numbersSizeHandler(false);
-        this.cursorSizeHandler(false);
-    }
-
-    executeAll() {
-        this.headlinesSizeHandler(this.extensionSettings.enlargeHeadlines);
-        this.underlineLinksHandler(this.extensionSettings.underlineLinks);
-        this.dylexiaFontFamilyHandler(this.extensionSettings.dylexiaFontFamily);
-        this.numbersSizeHandler(this.extensionSettings.enlargeNumbers);
-        this.cursorSizeHandler(this.extensionSettings.bigCursor);
-    }
-
-    getElementsByTag(tag) {
-        let elements = [].slice.call(document.body.getElementsByTagName(tag));
-        return elements;
-    }
-
-    getCogaSettingsFromLocalStorage() {
-        const cookieSettings = localStorage.getItem(cogaCookieName);
-        return JSON.parse(cookieSettings);
-    }
-
-    setCogaSettingsInLocalStorage(updatedSettings) {
-        localStorage.setItem(cogaCookieName, JSON.stringify(updatedSettings));
-        return updatedSettings;
-    }
-}
-  
-const cogaExtenstion = new CogaExtenstion(defaultSettings);
-
-chrome.runtime.onMessage.addListener(settingsChanged);
-
-function settingsChanged(popupSettings) {
-    // cogaExtenstion.applyAllHandler(popupSettings.applyAll);
-    // cogaExtenstion.resetAllHandler(popupSettings.resetAll);
-    cogaExtenstion.headlinesSizeHandler(popupSettings.enlargeHeadlines);
-    cogaExtenstion.underlineLinksHandler(popupSettings.underlineLinks);
-    cogaExtenstion.dylexiaFontFamilyHandler(popupSettings.dylexiaFontFamily);
-    cogaExtenstion.numbersSizeHandler(popupSettings.enlargeNumbers);
-    cogaExtenstion.cursorSizeHandler(popupSettings.bigCursor);
-}
+  });
+  chrome.runtime.onMessage.addListener((message, sender, reply) => {
+    if (message === "coga-site") reply({ key, host: location.host });
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refresh();
+  });
+  refresh();
+})();

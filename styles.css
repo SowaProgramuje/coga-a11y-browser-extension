@@ -1,21 +1,83 @@
-.coga_enlargeH1 {
-    font-size: 4vw !important;
+html.coga-reading-headings :is(h1, [role="heading"][aria-level="1"]) {
+  zoom: 1.25 !important;
 }
-
-.coga_underline {
-    text-decoration: underline !important;
+html.coga-reading-links a[href] {
+  text-decoration-line: underline !important;
+  text-underline-offset: 0.15em !important;
 }
-
-.coga_open-dyslexic * {
-    font-family: Arial !important;
+html.coga-reading-font
+  :is(
+    body,
+    p,
+    li,
+    dt,
+    dd,
+    article,
+    section,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    a,
+    blockquote,
+    td,
+    th,
+    label,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    figcaption,
+    strong,
+    em,
+    div,
+    span
+  ):not(
+    :is(
+        pre,
+        code,
+        kbd,
+        samp,
+        svg,
+        [class*="icon"],
+        [aria-hidden="true"],
+        [contenteditable]
+      )
+      *
+  ):not([class*="icon"], [aria-hidden="true"], [contenteditable]) {
+  font-family: Arial, sans-serif !important;
 }
-
-.coga_custom-cursor {
-    /* source: https://icons8.com/icons/set/icons8 */
-    cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-auto.png'), default;
+::highlight(coga-reading-numbers) {
+  color: #231c05;
+  background-color: #ffdc63;
 }
-
-.coga-custom-grab-cursor {
-    /* source: https://icons8.com/icons/set/icons8 */
-    cursor: url('chrome-extension://hbcllodhflehbolklpbambcmdebagnmf/assets/images/cursor-pointer.png'), pointer !important;
+html.coga-reading-cursor body,
+html.coga-reading-cursor body * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44'%3E%3Cpath d='M4 4L34 26H21L28 38L20 42L13 29L4 38Z' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+      4 4,
+    auto !important;
+}
+html.coga-reading-cursor
+  body
+  :is(
+    a[href],
+    button,
+    label,
+    summary,
+    [role="button"],
+    input[type="submit"],
+    input[type="checkbox"]
+  ),
+html.coga-reading-cursor
+  body
+  :is(a[href], button, label, summary, [role="button"])
+  * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44'%3E%3Cpath d='M12 24V6a4 4 0 018 0v9q5-4 8 1q8-1 8 7v5l-4 13H15L4 25q-2-9 8-1Z' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E")
+      16 3,
+    pointer !important;
 }

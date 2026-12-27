@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>COGA demo · A conference schedule</title>
+  <style>
+    body {
+      max-width: 43rem;
+      margin: 10vh auto;
+      padding: 0 6%;
+      background: #faf9f4;
+      color: #172e2b;
+      font:
+        1.28rem/1.55 Georgia,
+        serif;
+    }
+    h1 {
+      font-size: 2em;
+      line-height: 1.12;
+      margin: 0.4em 0;
+    }
+    a {
+      color: #075549;
+      text-decoration-style: dotted;
+    }
+    header,
+    footer,
+    button {
+      font:
+        1rem/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      color: #075549;
+      font-weight: bold;
+    }
+    section {
+      margin: 2em 0;
+      border-block: 1px solid #9cadab;
+      padding: 1em 0 2em;
+    }
+    button {
+      color: white;
+      background: #075549;
+      padding: 0.6em 1em;
+      border: 0;
+      border-radius: 0.5em;
+      cursor: pointer;
+    }
+    :focus-visible {
+      outline: 3px solid #834010;
+      outline-offset: 3px;
+    }
+  </style>
+  <header>COGA &nbsp; / &nbsp; Interactive example</header>
+  <main>
+    <h1>Find your next session</h1>
+    <p>
+      Open COGA and try <strong>Highlight numbers</strong>. Change the session
+      below, then try the other settings. Reset the site when you’re done.
+    </p>
+    <section>
+      <h2>Developer track</h2>
+      <p role="status">10:30 · Room 12 · Writing your first SDK guide</p>
+      <button>Next session</button>
+    </section>
+  </main>
+  <footer>
+    Fictional schedule ·
+    <a href="https://github.com/SowaProgramuje/coga-a11y-browser-extension"
+      >View the project on GitHub</a
+    >
+  </footer>
+  <script>
+    const sessions = [
+      "10:30 · Room 12 · Writing your first SDK guide",
+      "11:15 · Room 8 · Localizing developer docs",
+      "13:45 · Room 24 · Designing accessible forms",
+    ];
+    let index = 0;
+    document.querySelector("button").onclick = () => {
+      index = (index + 1) % sessions.length;
+      document.querySelector("[role=status]").textContent = sessions[index];
+    };
+  </script>
+</html>

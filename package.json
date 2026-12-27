@@ -1,19 +1,23 @@
 {
   "name": "coga-extension",
-  "version": "1.0.0",
-  "description": "Extension supporting people with neurodevelopmental disorders in web browsing",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "Five per-site reading preferences for Chrome",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test --workers=1",
+    "check": "prettier --check \"*.js\" \"*.css\" \"*.json\" popup tests",
+    "package": "node package.mjs"
   },
   "keywords": [
-    "extension",
-    "coga",
-    "accessibilty",
-    "a11y",
-    "cognitive",
+    "cognitive-accessibility",
+    "chrome-extension",
     "a11y"
   ],
   "author": "Olga Stefaniuk",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "private": true
 }

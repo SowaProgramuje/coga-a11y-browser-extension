@@ -1,52 +1,50 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-	<title>Cognitive accessibility extension</title>
-	<meta charset="utf-8"/>
-	<link rel="stylesheet" href="popup.css">
-	<script src="popup.js"></script>
-</head>
-
-<body class="coga-extension">
-	<header>
-		<h1>Cognitive accessibility extension</h1>
-		<p>Providing easier web browsing experience for people with neurodevelopmental disorders.</p>
-		<p>Adjust settings:</p>
-	</header>
-	<form>
-		<div class="option-wrapper">
-			<input type="checkbox" id="enlarge-headlines" name="enlarge-headlines">
-			<label aria-describedby="enlarge-headlines-tooltip" id="enlarge-headlines-label" for="enlarge-headlines">Enlarge headlines for featuring most important content on the webpage</label>
-		</div>
-
-		<div class="option-wrapper">
-			<input type="checkbox" id="underline-links" name="underline-links">
-			<label for="underline-links">Underline links for easier navigation</label>
-		</div>
-
-		<div class="option-wrapper">
-			<input type="checkbox" id="dyslexia-support-font" name="dyslexia-support-font">
-			<label for="dyslexia-support-font">Apply dyslexia friendly font for easier reading</label>
-		</div>
-
-		<div class="option-wrapper">
-			<input type="checkbox" id="big-cursor" name="big-cursor">
-			<label for="big-cursor">Enlarge mouse cursor to focus more more easily</label>
-		</div>
-
-		<div class="option-wrapper">
-			<input type="checkbox" id="enlarge-numbers" name="enlarge-numbers">
-			<label for="enlarge-numbers">Enlarge numberic values to spot them more easily</label>
-		</div>
-
-		<div class="option-wrapper">
-			<input type="checkbox" id="apply-all" name="apply-all">
-			<label for="apply-all">Apply all settings</label>
-		</div>
-
-		<div>
-			<input id="reset" type="reset" value="Reset settings">
-		</div>
-	</form>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>COGA reading preferences</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="../assets/images/icon-48.png" width="36" height="36" alt="" />
+      <div>
+        <h1>Reading preferences</h1>
+        <p id="host">Checking this page…</p>
+      </div>
+    </header>
+    <main>
+      <fieldset disabled>
+        <legend>Adjust this site</legend>
+        <label
+          ><span aria-hidden="true">H1</span>Larger main headings<input
+            type="checkbox"
+            id="headings"
+        /></label>
+        <label
+          ><span aria-hidden="true"><u>ab</u></span
+          >Underline links<input type="checkbox" id="links"
+        /></label>
+        <label
+          ><span aria-hidden="true">Aa</span>Use Arial<input
+            type="checkbox"
+            id="font"
+        /></label>
+        <label
+          ><span aria-hidden="true">↖</span>Larger pointer<input
+            type="checkbox"
+            id="cursor"
+        /></label>
+        <label
+          ><span aria-hidden="true"><mark>12</mark></span
+          >Highlight numbers<input type="checkbox" id="numbers"
+        /></label>
+        <footer>
+          <button id="all">Apply all</button><button id="reset">Reset</button>
+        </footer>
+      </fieldset>
+      <p role="status"></p>
+    </main>
+  </body>
+</html>
