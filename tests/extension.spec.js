@@ -201,3 +201,66 @@ test("long host names wrap within the popup", async () => {
     await panel.locator("body").evaluate((el) => el.offsetHeight),
   ).toBeLessThan(600);
 });
+test("keyboard order, accessible names and changes to switch states", async () => {
+  const names = [
+    "Larger main headings",
+    "Underline links",
+    "Use Arial",
+    "Larger pointer",
+    "Highlight numbers",
+  ];
+  const group = panel.getByRole("group", { name: "Settings for this site" });
+  const switches = group.getByRole("switch");
+  await expect(switches).toHaveCount(names.length);
+  for (const [index, name] of names.entries()) {
+    const control = switches.nth(index);
+    await expect(control).toHaveAccessibleName(name);
+    await expect(control).not.toBeChecked();
+    if (index === 0) await control.focus();
+    else await panel.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+    await expect(control).toHaveCSS("outline-style", "solid");
+  }
+  await panel.keyboard.press("Tab");
+  await expect(group.getByRole("button", { name: "Apply all" })).toBeFocused();
+  await panel.keyboard.press("Enter");
+  await expect(group.getByRole("switch", { checked: true })).toHaveCount(5);
+  await expect(panel.getByRole("status")).toContainText("Saved");
+  {
+    const cdp = await context.newCDPSession(panel);
+    const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+    const exposed = nodes.filter(
+      (n) => !n.ignored && n.role.value === "switch",
+    );
+    expect(exposed.map((n) => n.name.value)).toEqual(names);
+    for (const n of exposed)
+      expect(n.properties.find((p) => p.name === "checked")?.value.value).toBe(
+        "true",
+      );
+    const status = nodes.find((n) => n.role.value === "status");
+    expect(status.properties.find((p) => p.name === "live")?.value.value).toBe(
+      "polite",
+    );
+    await cdp.detach();
+  }
+  await panel.keyboard.press("Tab");
+  await expect(group.getByRole("button", { name: "Reset" })).toBeFocused();
+  await panel.keyboard.press("Enter");
+  await expect(group.getByRole("switch", { checked: false })).toHaveCount(5);
+  await expect(panel.getByRole("status")).toContainText("cleared");
+  await panel.keyboard.press("Shift+Tab");
+  await expect(group.getByRole("button", { name: "Apply all" })).toBeFocused();
+});
+test("popup reflows at 320 CSS pixels with enlarged text", async () => {
+  await panel.setViewportSize({ width: 320, height: 480 });
+  await panel.evaluate(
+    () => (document.documentElement.style.fontSize = "200%"),
+  );
+  const widths = await panel.evaluate(() => [
+    document.documentElement.scrollWidth,
+    getComputedStyle(document.querySelector("label")).fontSize,
+  ]);
+  expect(widths).toEqual([320, "32px"]);
+  await panel.locator("#reset").focus();
+  await expect(panel.locator("#reset")).toBeInViewport({ ratio: 1 });
+});

@@ -30,10 +30,12 @@
 }
 body {
   width: 360px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: 22px 20px 18px;
   font:
-    16px/1.4 system-ui,
+    1rem/1.4 system-ui,
     sans-serif;
   background: var(--base);
   color: var(--ink);
@@ -47,14 +49,14 @@ footer {
   align-items: center;
 }
 .brand {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 780;
   letter-spacing: 1.6px;
   gap: 9px;
   color: var(--accent);
 }
 h1 {
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.7px;
   margin: 18px 0 6px;
@@ -62,12 +64,12 @@ h1 {
 .site,
 p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 .site {
   gap: 7px;
-  line-height: 20px;
+  line-height: 1.43;
 }
 svg {
   width: 23px;
@@ -141,14 +143,16 @@ input:checked::before {
   background: var(--on-accent);
 }
 footer {
+  flex-wrap: wrap;
   gap: 12px;
   margin: 18px 0 0;
 }
 button {
   justify-content: center;
   gap: 7px;
-  flex: 1;
+  flex: 1 1 8rem;
   min-height: 44px;
+  padding: 0.4em;
   background: var(--panel);
   color: var(--accent);
   font: inherit;
@@ -169,7 +173,7 @@ button svg {
 p {
   margin: 14px 0 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 1.43;
 }
 fieldset[hidden] + p,
 fieldset:disabled + p {

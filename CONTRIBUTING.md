@@ -31,7 +31,7 @@ npm test
 npm run package
 ```
 
-The tests load COGA into a temporary Chrome for Testing profile. They open the popup document in a separate tab with an active fixture website. Coverage includes origin isolation, live updates, keyboard controls, reset, restricted pages, long hostnames, dark mode and forced colors. Axe checks both themes and the unavailable state.
+The tests load COGA into a temporary Chrome for Testing profile. They open the popup document in a separate tab with an active fixture website. Coverage includes origin isolation, live updates, keyboard controls, reset, restricted pages, long hostnames, dark mode and forced colors. Axe checks both themes and the unavailable state. Regression tests also inspect Chrome’s accessibility tree for switch names, checked states and polite status announcements, and exercise a 320 CSS pixel viewport with doubled root text size.
 
 CI tests the extracted archive. The generated `coga-<version>.zip` contains the extension files and the ISC license. Keep the version in the manifest and package metadata in sync. Check the README download link before merging or releasing from another branch.
 
