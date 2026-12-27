@@ -2,9 +2,15 @@
 
 Make numbers stand out on a busy page, put underlines back on links or switch to Arial. Choose what helps on each site. COGA remembers those choices on your device.
 
-**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/8466a0bb55c3397f6e74908a03de87ad56c59ca4.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
+**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/7f8aa1af4633b542d319c08f904b2ec1db0e5032.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
 
-<img src="docs/popup.png" width="320" alt="COGA on calendar.example. Underline links and Highlight numbers are on. The other three switches are off."> <img src="docs/popup-dark.png" width="320" alt="The same settings in dark mode.">
+## See COGA in action
+
+[![Watch the screencast. Wikipedia with justified paragraphs beside COGA’s six switches.](docs/demo-cover.png)](docs/coga-demo.mp4)
+
+**[Watch the 43-second demo](docs/coga-demo.mp4)** · Silent, with on-screen instructions · 1080p
+
+On Wikipedia, the heading grows, links gain underlines, the font changes to Arial and the pointer gets larger. At **0:16**, Justify paragraphs spreads words across the line. Highlight numbers then marks citations. On W3C’s website, all settings start off. Highlighting picks out WCAG version numbers there. Reset clears that site’s preferences while Wikipedia retains its own until reset.
 
 ## Install in Chrome
 
@@ -30,19 +36,24 @@ This is an unpacked Chrome extension. You only need desktop Chrome and the ZIP a
 
 </details>
 
-## Five independent settings
+## Six independent settings
 
-All five start off. Use **Apply all** to enable them together or **Reset** to remove the current site’s saved settings. The popup follows your system’s light or dark theme.
+<img src="docs/popup.png" width="320" alt="COGA on calendar.example. Underline links and Highlight numbers are on. The other four switches are off."> <img src="docs/popup-dark.png" width="320" alt="The same settings in dark mode.">
+
+All six start off. Use **Apply all** to enable them together or **Reset** to remove the current site’s saved settings. The popup follows your system’s light or dark theme.
 
 | Switch | What changes |
 | --- | --- |
 | Larger main headings | Scales the main heading to 125%, including level-one ARIA headings. |
 | Underline links | Adds an underline to links with a destination. |
 | Use Arial | Requests Arial for common reading elements, with a sans-serif fallback. |
+| Justify paragraphs | Aligns both edges of paragraph text by adjusting word spacing. Turn it off to restore the site’s alignment. |
 | Larger pointer | Replaces the standard arrow and hand with larger cursors. |
 | Highlight numbers | Marks numbers, dates and times as the page changes. Skips code blocks and common editing fields. |
 
 Use **Tab** or **Shift + Tab** to move between controls, **Space** to toggle a switch and **Enter** to activate a button.
+
+**A note on alignment** — Full justification can leave wide gaps between words, especially in narrow columns. The [British Dyslexia Association’s style guide](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf) recommends left alignment for English text. Justification is an individual choice. It starts off and is included in **Apply all**.
 
 ### Try it on a changing schedule
 
@@ -60,7 +71,7 @@ COGA lets readers try that idea on their own terms. Browser tests check whether 
 
 COGA needs access to ordinary HTTP and HTTPS pages to apply your settings and follow changes on the page. You can restrict that access in Chrome. The only named API permission is `storage`.
 
-- With a preference enabled, COGA saves the site’s origin (scheme, hostname and port) and five switches in local extension storage. Other tabs on the same origin pick up changes.
+- With a preference enabled, COGA saves the site’s origin (scheme, hostname and port) and six switches in local extension storage. Other tabs on the same origin pick up changes.
 - Page text is processed locally for highlighting. COGA sends no network requests and stores no page text. Websites may observe styling changes.
 - Reset or turn off all switches to delete that site’s record. Removing the extension clears all records.
 
@@ -71,3 +82,6 @@ Chrome internal pages, the Web Store, local files, embedded frames and shadow tr
 [Report an issue](https://github.com/SowaProgramuje/coga-a11y-browser-extension/issues) or see the [contributor guide](CONTRIBUTING.md) for the demo, tests and packaging instructions.
 
 Copyright © 2023–2026 Olga Stefaniuk. The [ISC license](LICENSE) permits use, modification and distribution, including commercial use. Keep the copyright and permission notices in all copies. The software is provided without warranty.
+
+
+The screencast shows [Wikipedia contributors’ Dyscalculia article](https://en.wikipedia.org/wiki/Dyscalculia?action=history) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) and [W3C WAI’s WCAG 2 Overview](https://www.w3.org/WAI/standards-guidelines/wcag/) with COGA styling, captions and pointer movement. The ISC license applies to COGA’s code. Third-party page content retains its original licensing.
