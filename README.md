@@ -2,7 +2,7 @@
 
 Make numbers stand out on a busy page, put underlines back on links or switch to Arial. Choose what helps on each site. COGA remembers those choices on your device.
 
-**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/1b08a15e867a4c46f67bba7cf1231ff85cba9853.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
+**[Download COGA for desktop Chrome (.zip)](https://github.com/SowaProgramuje/coga-a11y-browser-extension/archive/50338817a66863557e43ef3919dfba4292b17186.zip)** · [Install](#install-in-chrome) · [Privacy](#privacy-and-site-access) · [Contribute](CONTRIBUTING.md) · [ISC license](LICENSE)
 
 <img src="docs/popup.png" width="320" alt="COGA on calendar.example. Underline links and Highlight numbers are on. The other three switches are off."> <img src="docs/popup-dark.png" width="320" alt="The same settings in dark mode.">
 
